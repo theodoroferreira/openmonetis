@@ -16,7 +16,7 @@ import {
 } from "@/shared/components/ui/dialog";
 import { cn } from "@/shared/utils";
 
-const GITHUB_REPO_BASE = "https://github.com/felipegcoutinho/openmonetis";
+const GITHUB_REPO_BASE = "https://github.com/theodoroferreira/openmonetis";
 const GITHUB_DISCUSSIONS_BASE = `${GITHUB_REPO_BASE}/discussions/new`;
 const GITHUB_ISSUES_URL = `${GITHUB_REPO_BASE}/issues/new`;
 

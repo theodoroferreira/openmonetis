@@ -6,7 +6,7 @@
   Projeto pessoal de gestão financeira. Self-hosted, manual e open source.
 </p>
 
-> **⚠️ Nota:** o OpenMonetis não está sendo encerrado, mas o desenvolvimento deve reduzir para quase zero daqui em diante. O app já cobre minhas demandas atuais de gerenciamento financeiro, então novas mudanças tendem a ser pontuais: correções, ajustes necessários e pequenas melhorias quando fizerem bastante sentido para meu uso.
+> **🍴 Fork mantido por [@theodoroferreira](https://github.com/theodoroferreira):** este repositório é um fork do projeto original [felipegcoutinho/openmonetis](https://github.com/felipegcoutinho/openmonetis), criado por Felipe Coutinho e distribuído sob a licença **CC BY-NC-SA 4.0**. Este fork adiciona e mantém evoluções como **Open Finance opcional via Pluggy**, **lançamentos em moeda estrangeira** (conversão automática via BCB PTAX / Frankfurter), **descoberta automática de provedores e modelos de IA** e **servidor MCP** para automação com assistentes.
 
 > **Não há versão online hospedada.** Você precisa clonar o repositório e rodar localmente ou no seu próprio servidor.
 
@@ -49,9 +49,9 @@
 
 ## 🎯 Sobre o Projeto
 
-**OpenMonetis** é um projeto pessoal de gestão financeira que criei para organizar minhas próprias finanças. Cansei de usar planilhas desorganizadas e aplicativos que não fazem exatamente o que preciso, então decidi construir algo do jeito que funciona pra mim.
+**OpenMonetis** é um projeto de gestão financeira pessoal self-hosted, originalmente criado por [Felipe Coutinho (@felipegcoutinho)](https://github.com/felipegcoutinho/openmonetis) e expandido neste fork com Open Finance via Pluggy, suporte a lançamentos em moeda estrangeira e servidor MCP.
 
-A ideia é simples: ter um lugar onde consigo ver todas as minhas contas, cartões, gastos e receitas de forma clara. Se isso for útil pra você também, fique à vontade para usar e contribuir.
+A ideia é simples: ter um lugar onde você acompanha todas as suas contas, cartões, gastos e receitas de forma clara, mantendo controle total sobre os seus dados. Se isso for útil pra você também, fique à vontade para usar e contribuir.
 
 > 💡 **Licença Não-Comercial:** Este projeto é gratuito para uso pessoal, mas não pode ser usado comercialmente. Veja mais detalhes na seção [Licença](#-licença).
 
@@ -113,53 +113,55 @@ Escolha o perfil que corresponde ao seu objetivo:
 | | Perfil 1 — Usar | Perfil 2 — Desenvolver |
 |---|---|---|
 | **Objetivo** | Rodar o app pronto | Modificar o código |
-| **Clonar repositório** | Não | Sim |
+| **Clonar repositório** | Sim (build local da imagem) | Sim |
 | **Node.js / pnpm** | Não | Sim (Node 22+) |
 | **Docker** | Sim | Sim |
-| **Como iniciar** | `docker compose up -d` | `pnpm docker:db` + `pnpm dev` |
+| **Como iniciar** | `docker compose up -d --build` | `pnpm docker:db` + `pnpm dev` |
 | **App roda em** | Container Docker | Host local (hot-reload) |
 | **Banco roda em** | Container Docker | Container Docker |
 | **`DATABASE_URL` (host)** | `db` (automático pelo compose) | `localhost` |
-| **Banco remoto (Supabase, Neon...)** | Sim (`docker compose up -d app`) | Sim (ajustar `DATABASE_URL`) |
-| **Como atualizar** | `pnpm docker:update` | `git pull` + `pnpm install` + `pnpm db:push` |
+| **Banco remoto (Supabase, Neon...)** | Sim (`docker compose up -d --build app`) | Sim (ajustar `DATABASE_URL`) |
+| **Como atualizar** | `git pull && docker compose up -d --build` | `git pull` + `pnpm install` + `pnpm db:push` |
 | **Indicado para** | Self-hosting, VPS, servidor | Contribuidores, customizações |
 
 ---
 
 ### Perfil 1 — Usar (self-hosting)
 
-Só quer rodar o OpenMonetis. **Não precisa clonar o repositório nem instalar Node.js** — apenas Docker.
+Só quer rodar o OpenMonetis. **Não precisa instalar Node.js nem pnpm** — apenas Git e Docker (a imagem é construída localmente pelo `docker-compose.yml` já com todas as funcionalidades deste fork).
 
 ```bash
-# 1. Baixe o compose
-curl -fsSL https://raw.githubusercontent.com/felipegcoutinho/openmonetis/main/docker-compose.yml -o docker-compose.yml
+# 1. Clone o repositório
+git clone https://github.com/theodoroferreira/openmonetis.git
+cd openmonetis
 
-# 2. Crie um .env na mesma pasta.
-# .env mínimo recomendado para produção
-BETTER_AUTH_SECRET=gere-um-valor-com-openssl-rand-base64-32
-BETTER_AUTH_URL=http://seu-dominio.com
-DISABLE_SIGNUP=false # opcional: true bloqueia novos cadastros
+# 2. Crie um .env na raiz do projeto (a partir do exemplo)
+cp .env.example .env
+# .env mínimo recomendado para produção:
+# BETTER_AUTH_SECRET=gere-um-valor-com-openssl-rand-base64-32
+# BETTER_AUTH_URL=http://seu-dominio.com
+# DISABLE_SIGNUP=false # opcional: true bloqueia novos cadastros
 
-# 3. Suba tudo
-docker compose up -d
+# 3. Construa a imagem e suba tudo
+docker compose up -d --build
 ```
 
 Acesse em: `http://localhost:3000`
 
-O banco sobe com credenciais padrão. Para personalizar (senha, Google OAuth, e-mail, IA...), crie um `.env` na mesma pasta **antes** de subir.
+O banco sobe com credenciais padrão. Para personalizar (senha, Google OAuth, e-mail, IA, Pluggy...), edite o `.env` **antes** de subir.
 
 Mais sobre .env em [Variáveis de Ambiente](#-variáveis-de-ambiente).
 
 **Banco remoto (Supabase, Neon, Railway...):** defina `DATABASE_URL` no `.env` e suba só o app:
 
 ```bash
-docker compose up -d app
+docker compose up -d --build app
 ```
 
 **Não tem Docker instalado?** Em servidores Ubuntu 24.04 limpos, use o script de instalação:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/felipegcoutinho/openmonetis/main/scripts/install-deps.sh -o install-deps.sh
+curl -fsSL https://raw.githubusercontent.com/theodoroferreira/openmonetis/main/scripts/install-deps.sh -o install-deps.sh
 sudo sh install-deps.sh
 ```
 
@@ -168,12 +170,12 @@ sudo sh install-deps.sh
 #### Atualizando (Perfil 1)
 
 ```bash
+git pull && docker compose up -d --build
+# ou com pnpm instalado:
 pnpm docker:update
-# ou equivalente:
-docker compose pull && docker compose up -d
 ```
 
-O schema do banco é aplicado automaticamente no startup — nenhum passo extra necessário.
+O schema do banco é aplicado automaticamente no startup (`drizzle-kit push --force`) — nenhum passo extra necessário.
 
 ---
 
@@ -185,7 +187,7 @@ Quer modificar o código com hot-reload. O banco roda no Docker, o app roda dire
 
 ```bash
 # 1. Clone o repositório
-git clone https://github.com/felipegcoutinho/openmonetis.git
+git clone https://github.com/theodoroferreira/openmonetis.git
 cd openmonetis
 
 # 2. Instale as dependências
@@ -252,11 +254,11 @@ pnpm backup           # Backup completo do banco (ver seção Backup)
 ### Docker
 
 ```bash
-pnpm docker:up      # Sobe app (Docker Hub) + banco em background
+pnpm docker:up      # Constrói e sobe app + banco em background
 pnpm docker:db      # Sobe apenas o banco em background (usar com pnpm dev)
 pnpm docker:down    # Para e remove os containers
 pnpm docker:logs    # Logs em tempo real (todos os containers)
-pnpm docker:update  # Atualiza para a imagem mais recente do Hub e reinicia
+pnpm docker:update  # Atualiza o código, reconstrói a imagem local e reinicia
 ```
 
 ---
@@ -267,21 +269,23 @@ O `Dockerfile` usa multi-stage build (deps → builder → runner) com imagem fi
 
 ### Self-hosting (recomendado)
 
-Baixe apenas o `docker-compose.yml` e suba tudo — sem clonar o repositório, sem instalar dependências:
+Clone o repositório e suba com Docker Compose (o build da imagem acontece localmente com `build: .`):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/felipegcoutinho/openmonetis/main/docker-compose.yml -o docker-compose.yml
-docker compose up -d
+git clone https://github.com/theodoroferreira/openmonetis.git
+cd openmonetis
+cp .env.example .env
+docker compose up -d --build
 ```
 
-As credenciais padrão do banco já estão configuradas. Para personalizar (senhas, opcionais), crie um `.env` na mesma pasta antes de subir — veja [Variáveis de Ambiente](#-variáveis-de-ambiente).
+As credenciais padrão do banco já estão configuradas. Para personalizar (senhas, opcionais), edite o `.env` antes de subir — veja [Variáveis de Ambiente](#-variáveis-de-ambiente).
 
 ### Banco remoto (Supabase, Neon, Railway...)
 
 Suba apenas o app e aponte para o banco externo via `DATABASE_URL` no `.env`:
 
 ```bash
-docker compose up -d app
+docker compose up -d --build app
 ```
 
 ### Comandos úteis
@@ -686,11 +690,11 @@ Outras formas de contribuir: ⭐ estrela no repo, reportar bugs, melhorar docs, 
 
 ## ⭐ Star History
 
-<a href="https://www.star-history.com/?repos=felipegcoutinho%2Fopenmonetis&type=date&legend=top-left">
+<a href="https://www.star-history.com/?repos=theodoroferreira%2Fopenmonetis&type=date&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=felipegcoutinho/openmonetis&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=felipegcoutinho/openmonetis&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=felipegcoutinho/openmonetis&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=theodoroferreira/openmonetis&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=theodoroferreira/openmonetis&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=theodoroferreira/openmonetis&type=date&legend=top-left" />
  </picture>
 </a>
 
@@ -706,16 +710,19 @@ Outras formas de contribuir: ⭐ estrela no repo, reportar bugs, melhorar docs, 
 - ❌ Uso comercial, remoção de créditos, mudança de licença
 - 📋 Crédito ao autor, indicar modificações, mesma licença
 
+Este repositório é um trabalho derivado (fork) de [felipegcoutinho/openmonetis](https://github.com/felipegcoutinho/openmonetis), mantendo a mesma licença CC BY-NC-SA 4.0. As modificações adicionadas neste fork (Open Finance via Pluggy, lançamentos em moeda estrangeira, provedores automáticos de IA e servidor MCP) estão documentadas no [CHANGELOG.md](CHANGELOG.md).
+
 Para o texto legal completo, consulte o arquivo [LICENSE](LICENSE) ou visite [creativecommons.org](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt).
 
 ---
 
-**Desenvolvido por:** Felipe Coutinho — [@felipegcoutinho](https://github.com/felipegcoutinho)
+**Projeto original:** Felipe Coutinho — [@felipegcoutinho](https://github.com/felipegcoutinho)  
+**Fork mantido por:** Theodoro Ferreira — [@theodoroferreira](https://github.com/theodoroferreira)
 
 <div align="center">
 
 **⭐ Se este projeto foi útil pra você:**
 
-Dê uma estrela · [Apoie como sponsor](https://github.com/sponsors/felipegcoutinho) · Compartilhe
+Dê uma estrela · [Apoie o autor original como sponsor](https://github.com/sponsors/felipegcoutinho) · Compartilhe
 
 </div>

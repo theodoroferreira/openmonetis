@@ -5,27 +5,27 @@
 > **Stack:** Next.js 16, React 19, PostgreSQL, Drizzle ORM, Better Auth, Tailwind CSS 4, shadcn/ui. Package manager: pnpm. Linter: Biome.
 
 OpenMonetis is meant to be deployed by the user on their own machine or server.
-There is no Open Finance or automatic bank synchronization.
-Transactions can be entered manually or imported from OFX and XLS/XLSX files.
+This repository is a fork of felipegcoutinho/openmonetis maintained by theodoroferreira, adding optional Open Finance via Pluggy, multi-currency transactions, automatic AI provider/model discovery, and an MCP server.
+Transactions can be entered manually, synced optionally via Pluggy to the inbox, or imported from OFX and XLS/XLSX files.
 Attachments are optional and require S3-compatible storage.
 The public website is mainly a landing page; the main technical documentation lives in the GitHub repository.
 
 ## Docs
 
 - [Landing page](/): Public homepage and high-level product overview
-- [README](https://github.com/felipegcoutinho/openmonetis/blob/main/README.md): Main project documentation covering features, installation, Docker, environment variables, architecture, contributing, and license
-- [CHANGELOG](https://github.com/felipegcoutinho/openmonetis/blob/main/CHANGELOG.md): Release history and notable changes
-- [LICENSE](https://github.com/felipegcoutinho/openmonetis/blob/main/LICENSE): CC BY-NC-SA 4.0 license terms
+- [README](https://github.com/theodoroferreira/openmonetis/blob/main/README.md): Main project documentation covering features, installation, Docker, environment variables, architecture, contributing, and license
+- [CHANGELOG](https://github.com/theodoroferreira/openmonetis/blob/main/CHANGELOG.md): Release history and notable changes
+- [LICENSE](https://github.com/theodoroferreira/openmonetis/blob/main/LICENSE): CC BY-NC-SA 4.0 license terms
 
 ## Setup
 
-- [Setup script](https://raw.githubusercontent.com/felipegcoutinho/openmonetis/main/setup.mjs): Interactive installer for local or self-hosted setup
-- [Environment example](https://github.com/felipegcoutinho/openmonetis/blob/main/.env.example): Required and optional environment variables
-- [Docker Compose](https://github.com/felipegcoutinho/openmonetis/blob/main/docker-compose.yml): Local app and PostgreSQL stack definition
+- [Setup script](https://raw.githubusercontent.com/theodoroferreira/openmonetis/main/setup.mjs): Interactive installer for local or self-hosted setup
+- [Environment example](https://github.com/theodoroferreira/openmonetis/blob/main/.env.example): Required and optional environment variables
+- [Docker Compose](https://github.com/theodoroferreira/openmonetis/blob/main/docker-compose.yml): Local app and PostgreSQL stack definition
 
 ## Architecture
 
-- [CLAUDE.md](https://github.com/felipegcoutinho/openmonetis/blob/main/CLAUDE.md): Project architecture, naming rules, query rules, and feature checklist
+- [AGENTS.md](https://github.com/theodoroferreira/openmonetis/blob/main/AGENTS.md): Project architecture, naming rules, query rules, and feature checklist
 
 ## Optional
 

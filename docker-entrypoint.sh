@@ -3,7 +3,7 @@
 echo "Rodando migrations..."
 MIGRATED=0
 for i in 1 2 3 4 5; do
-  if NODE_PATH=/app/migrate/node_modules /app/migrate/node_modules/.bin/drizzle-kit push; then
+  if NODE_PATH=/app/migrate/node_modules /app/migrate/node_modules/.bin/drizzle-kit push --force; then
     MIGRATED=1
     break
   fi

@@ -20,7 +20,7 @@ export function SetupTabs() {
 				<div className="space-y-4 md:space-y-6">
 					<StepCard step={1} title="Clone o repositório">
 						<code className="block text-xs sm:text-sm bg-muted px-2 py-1 rounded overflow-x-auto">
-							git clone https://github.com/felipegcoutinho/openmonetis.git
+							git clone https://github.com/theodoroferreira/openmonetis.git
 						</code>
 					</StepCard>
 
@@ -35,7 +35,7 @@ export function SetupTabs() {
 
 					<StepCard step={3} title="Suba tudo com Docker Compose">
 						<code className="block text-xs sm:text-sm bg-muted px-2 py-1 rounded">
-							docker compose up -d
+							docker compose up -d --build
 						</code>
 						<p className="text-xs text-muted-foreground mt-2">
 							Isso vai subir o banco PostgreSQL e a aplicação automaticamente
@@ -48,7 +48,7 @@ export function SetupTabs() {
 				<div className="space-y-4 md:space-y-6">
 					<StepCard step={1} title="Clone o repositório">
 						<code className="block text-xs sm:text-sm bg-muted px-2 py-1 rounded overflow-x-auto">
-							git clone https://github.com/felipegcoutinho/openmonetis.git
+							git clone https://github.com/theodoroferreira/openmonetis.git
 						</code>
 					</StepCard>
 

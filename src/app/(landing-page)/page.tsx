@@ -66,7 +66,7 @@ export default async function Page() {
 
 						<div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto px-4 sm:px-0">
 							<Link
-								href="https://github.com/felipegcoutinho/openmonetis"
+								href="https://github.com/theodoroferreira/openmonetis"
 								target="_blank"
 								className="w-full sm:w-auto"
 							>
@@ -76,7 +76,7 @@ export default async function Page() {
 								</Button>
 							</Link>
 							<Link
-								href="https://github.com/felipegcoutinho/openmonetis#readme"
+								href="https://github.com/theodoroferreira/openmonetis#readme"
 								target="_blank"
 								className="w-full sm:w-auto"
 							>
@@ -460,7 +460,7 @@ export default async function Page() {
 
 						<div className="mt-6 md:mt-8 text-center">
 							<Link
-								href="https://github.com/felipegcoutinho/openmonetis#-início-rápido"
+								href="https://github.com/theodoroferreira/openmonetis#-como-rodar-o-openmonetis"
 								target="_blank"
 								className="text-sm text-primary hover:underline"
 							>
@@ -536,7 +536,7 @@ export default async function Page() {
 							</p>
 							<div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center">
 								<Link
-									href="https://github.com/felipegcoutinho/openmonetis"
+									href="https://github.com/theodoroferreira/openmonetis"
 									target="_blank"
 									className="w-full sm:w-auto"
 								>
@@ -546,7 +546,7 @@ export default async function Page() {
 									</Button>
 								</Link>
 								<Link
-									href="https://github.com/felipegcoutinho/openmonetis#-início-rápido"
+									href="https://github.com/theodoroferreira/openmonetis#-como-rodar-o-openmonetis"
 									target="_blank"
 									className="w-full sm:w-auto"
 								>
@@ -582,7 +582,7 @@ export default async function Page() {
 								<ul className="space-y-2.5 md:space-y-3 text-sm text-muted-foreground">
 									<li>
 										<Link
-											href="https://github.com/felipegcoutinho/openmonetis"
+											href="https://github.com/theodoroferreira/openmonetis"
 											target="_blank"
 											className="hover:text-foreground transition-colors flex items-center gap-2"
 										>
@@ -592,7 +592,7 @@ export default async function Page() {
 									</li>
 									<li>
 										<Link
-											href="https://github.com/felipegcoutinho/openmonetis#readme"
+											href="https://github.com/theodoroferreira/openmonetis#readme"
 											target="_blank"
 											className="hover:text-foreground transition-colors"
 										>
@@ -601,7 +601,7 @@ export default async function Page() {
 									</li>
 									<li>
 										<Link
-											href="https://github.com/felipegcoutinho/openmonetis/issues"
+											href="https://github.com/theodoroferreira/openmonetis/issues"
 											target="_blank"
 											className="hover:text-foreground transition-colors"
 										>
